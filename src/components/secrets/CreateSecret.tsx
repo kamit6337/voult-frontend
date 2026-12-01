@@ -95,7 +95,6 @@ const CreateSecret = ({
         })
         .then(() => {
           handleClose();
-          toast.success("Secret Updated Successfully");
         });
       return;
     }
