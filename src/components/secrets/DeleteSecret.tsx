@@ -28,13 +28,13 @@ const DeleteSecret = ({ secret, onClose }: Props) => {
     <AlertDialogContent>
       <AlertDialogTitle>Delete Secret</AlertDialogTitle>
       <AlertDialogDescription>
-        <div className="flex items-center gap-2 font-semibold">
+        <div className="flex items-start gap-2 font-semibold">
           <p className="w-12 shrink-0">Name :</p>
-          <p>{secret.name}</p>
+          <p className="break-all">{secret.name}</p>
         </div>
-        <div className="flex items-center gap-2 font-semibold">
+        <div className="flex items-start gap-2 font-semibold">
           <p className="w-12 shrink-0">Value :</p>
-          <p>{secret.value}</p>
+          <p className="break-all">{secret.value}</p>
         </div>
         <p className="mt-5">Once deleted cannot be returned back. Be Careful</p>
       </AlertDialogDescription>
