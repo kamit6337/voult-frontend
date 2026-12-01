@@ -27,7 +27,7 @@ const DeleteSecret = ({ secret, onClose }: Props) => {
   return (
     <AlertDialogContent>
       <AlertDialogTitle>Delete Secret</AlertDialogTitle>
-      <AlertDialogDescription>
+      <AlertDialogDescription className="space-y-3">
         <div className="flex items-start gap-2 font-semibold">
           <p className="w-12 shrink-0">Name :</p>
           <p className="break-all">{secret.name}</p>
