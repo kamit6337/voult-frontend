@@ -80,60 +80,64 @@ const SecretComponent = ({
   };
 
   return (
-    <main className="space-y-2">
-      {isHeader && (
-        <>
-          <div className="flex justify-between items-center">
-            <p className="px-2">Secrets</p>
-            <Link to={"/secrets"}>
-              <Button variant={"outline"}>View All</Button>
-            </Link>
-          </div>
-          <Separator />
-        </>
-      )}
+    <>
+      <main className="space-y-2">
+        {isHeader && (
+          <>
+            <div className="flex justify-between items-center">
+              <p className="px-2">Secrets</p>
+              <Link to={"/secrets"}>
+                <Button variant={"outline"}>View All</Button>
+              </Link>
+            </div>
+            <Separator />
+          </>
+        )}
 
-      {secretsArr.length === 0 && <div>No Secret yet.</div>}
+        {secretsArr.length === 0 && <div>No Secret yet.</div>}
 
-      {secretsArr.length > 0 &&
-        secretsArr.map((secret, i) => {
-          const project = userProjects?.find((p) => p._id === secret.projectId);
+        {secretsArr.length > 0 &&
+          secretsArr.map((secret, i) => {
+            const project = userProjects?.find(
+              (p) => p._id === secret.projectId,
+            );
 
-          return (
-            <SingleSecretComponent
-              key={secret._id}
-              secret={secret}
-              project={project}
-              i={i}
-              handleEditSelect={handleEditSelect}
-              handleDeleteSelect={handleDeleteSelect}
-              updateSecretFunc={updateSecretFunc}
+            return (
+              <SingleSecretComponent
+                key={secret._id}
+                secret={secret}
+                project={project}
+                i={i}
+                handleEditSelect={handleEditSelect}
+                handleDeleteSelect={handleDeleteSelect}
+                updateSecretFunc={updateSecretFunc}
+              />
+            );
+          })}
+
+        {isFetchingNextPage && <Loading hScreen={false} />}
+        {hasNextPage && !isFetchingNextPage && <div ref={inViewRef} />}
+
+        <AlertDialog open={editOpen} onOpenChange={setEditOpen}>
+          {selectedSecret && editOpen && (
+            <CreateSecret
+              isUpdate={true}
+              onClose={() => setEditOpen(false)}
+              secret={selectedSecret}
             />
-          );
-        })}
+          )}
+        </AlertDialog>
 
-      {isFetchingNextPage && <Loading hScreen={false} />}
-      {hasNextPage && !isFetchingNextPage && <div ref={inViewRef} />}
-
-      <AlertDialog open={editOpen} onOpenChange={setEditOpen}>
-        {selectedSecret && editOpen && (
-          <CreateSecret
-            isUpdate={true}
-            onClose={() => setEditOpen(false)}
-            secret={selectedSecret}
-          />
-        )}
-      </AlertDialog>
-
-      <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
-        {selectedSecret && deleteOpen && (
-          <DeleteSecret
-            onClose={() => setDeleteOpen(false)}
-            secret={selectedSecret}
-          />
-        )}
-      </AlertDialog>
-    </main>
+        <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
+          {selectedSecret && deleteOpen && (
+            <DeleteSecret
+              onClose={() => setDeleteOpen(false)}
+              secret={selectedSecret}
+            />
+          )}
+        </AlertDialog>
+      </main>
+    </>
   );
 };
 

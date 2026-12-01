@@ -9,8 +9,8 @@ const SecretValue = ({ value }: { value: string }) => {
   if (isValidUrl(value)) {
     return (
       <Popover open={isOpen} onOpenChange={(open) => setIsOpen(open)}>
-        <PopoverTrigger className="flex-1 w-full min-w-0 text-left self-start break-all line-clamp-2">
-          <p className="w-full">{value}</p>
+        <PopoverTrigger className="flex-1 w-full min-w-0 text-left">
+          <p className="w-full truncate">{value}</p>
         </PopoverTrigger>
         <PopoverContent align="center" className="min-w-3/4" asChild>
           <Button>
@@ -29,7 +29,7 @@ const SecretValue = ({ value }: { value: string }) => {
     );
   }
 
-  return <p className="min-w-0 flex-1">{value}</p>;
+  return <p className="w-full truncate">{value}</p>;
 };
 
 export default SecretValue;
