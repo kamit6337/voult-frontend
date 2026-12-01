@@ -14,7 +14,13 @@ const SecretValue = ({ value }: { value: string }) => {
         </PopoverTrigger>
         <PopoverContent align="center" className="min-w-3/4" asChild>
           <Button>
-            <a href={value} target="_blank" onClick={() => setIsOpen(false)}>
+            <a
+              href={value}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full"
+              onClick={() => setIsOpen(false)}
+            >
               Click to Url
             </a>
           </Button>
