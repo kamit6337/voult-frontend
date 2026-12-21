@@ -3,14 +3,27 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { useState } from "react";
 import { Button } from "../ui/button";
 
-const SecretValue = ({ value }: { value: string }) => {
+type Props = {
+  value: string;
+  showSecret: boolean;
+};
+
+const SecretValue = ({ value, showSecret }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
 
   if (isValidUrl(value)) {
     return (
       <Popover open={isOpen} onOpenChange={(open) => setIsOpen(open)}>
         <PopoverTrigger className="flex-1 w-full min-w-0 text-left">
-          <p className="w-full truncate">{value}</p>
+          {showSecret ? (
+            <p className="w-full truncate">{value}</p>
+          ) : (
+            <input
+              type="password"
+              className="w-full truncate"
+              defaultValue={"secret value"}
+            />
+          )}
         </PopoverTrigger>
         <PopoverContent align="center" className="min-w-3/4" asChild>
           <Button>
@@ -29,7 +42,19 @@ const SecretValue = ({ value }: { value: string }) => {
     );
   }
 
-  return <p className="w-full truncate">{value}</p>;
+  return (
+    <>
+      {showSecret ? (
+        <p className="w-full truncate">{value}</p>
+      ) : (
+        <input
+          type="password"
+          className="w-full truncate"
+          defaultValue={"secret value"}
+        />
+      )}
+    </>
+  );
 };
 
 export default SecretValue;

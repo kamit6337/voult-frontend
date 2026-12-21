@@ -1,5 +1,5 @@
 import type { SECRET } from "@/types/secret";
-import { EllipsisVerticalIcon, Star } from "lucide-react";
+import { EllipsisVerticalIcon, Eye, EyeOff, Star } from "lucide-react";
 import CopyButton from "./CopyButton";
 import SecretValue from "./SecretValue";
 import type { PROJECT } from "@/types/project";
@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "../ui/button";
+import { useState } from "react";
 
 type Props = {
   secret: SECRET;
@@ -31,6 +32,8 @@ const SingleSecretComponent = ({
   handleDeleteSelect,
   updateSecretFunc,
 }: Props) => {
+  const [showSecret, setShowSecret] = useState(false);
+
   return (
     <div
       key={secret._id}
@@ -52,8 +55,16 @@ const SingleSecretComponent = ({
 
         {/* SECRET - 2/3 */}
         <div className="flex-3 min-w-0 flex justify-between gap-3 border rounded-lg p-2">
-          <SecretValue value={secret.value} />
+          <SecretValue value={secret.value} showSecret={showSecret} />
           <CopyButton value={secret.value} />
+          <Button
+            type="button"
+            variant={"outline"}
+            onClick={() => setShowSecret((prev) => !prev)}
+            size={"icon-xs"}
+          >
+            {showSecret ? <EyeOff /> : <Eye />}
+          </Button>
         </div>
       </div>
 

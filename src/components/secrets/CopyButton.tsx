@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Button } from "../ui/button";
 import { CheckIcon, CopyIcon } from "lucide-react";
+import { toast } from "sonner";
 
 const CopyButton = ({ value }: { value: string }) => {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -11,13 +12,15 @@ const CopyButton = ({ value }: { value: string }) => {
 
     setIsCopied(true);
 
+    toast.success("Copy to Clipboard Successfully");
+
     if (timerRef.current) {
       clearTimeout(timerRef.current);
     }
 
     timerRef.current = setTimeout(() => {
       setIsCopied(false);
-    }, 2000);
+    }, 4000);
   };
 
   return (
