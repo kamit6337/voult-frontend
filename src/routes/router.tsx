@@ -1,6 +1,8 @@
 import AuthLayout from "@/layouts/AuthLayout";
 import ProtectedLayout from "@/layouts/ProtectedLayout";
 import RootLayout from "@/layouts/RootLayout";
+import Forgot_Password from "@/pages/auth/Forgot-Password/Forgot_Password";
+import New_Password from "@/pages/auth/New-Password/New_Password";
 import OAuth from "@/pages/auth/OAuth";
 import SignIn from "@/pages/auth/SignIn/SignIn";
 import SignUp from "@/pages/auth/SignUp/SignUp";
@@ -27,6 +29,14 @@ export const router = createBrowserRouter([
           {
             path: "/signup",
             element: <SignUp />,
+          },
+          {
+            path: "/forgotPassword",
+            element: <Forgot_Password />,
+          },
+          {
+            path: "/createNewPassword",
+            element: <New_Password />,
           },
           {
             path: "/oauth",
